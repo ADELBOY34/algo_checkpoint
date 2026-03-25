@@ -1,0 +1,37 @@
+ALGORITHM analyze_sentence
+VAR
+    c : CHAR := '';
+    char_count : INTEGER := 0;
+    word_count : INTEGER := 1; // We start at 1 because the last word ends with a point
+    vowel_count : INTEGER := 0;
+BEGIN
+    // Read the first character to start the process
+    Write("Enter a sentence ending with a period:");
+    Read(c);
+
+    WHILE (c <> '.') DO
+        char_count := char_count + 1;
+
+        // Check for vowels (case-insensitive)
+        IF (c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u' OR 
+            c = 'A' OR c = 'E' OR c = 'I' OR c = 'O' OR c = 'U') THEN
+            vowel_count := vowel_count + 1;
+        END_IF
+
+        // Check for spaces to count words
+        IF (c = ' ') THEN
+            word_count := word_count + 1;
+        END_IF
+
+        // Move to the next character
+        Read(c);
+    END_WHILE
+
+    // Loop ended, so we hit the '.'
+    // We add 1 to char_count to include the period itself
+    char_count := char_count + 1;
+
+    Write("Length of sentence: ", char_count);
+    Write("Number of words: ", word_count);
+    Write("Number of vowels: ", vowel_count);
+END
